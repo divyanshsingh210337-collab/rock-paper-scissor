@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors</title>
+
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f1f5f9;
+      font-family: Arial, sans-serif;
+    }
+
+    .game {
+      width: min(360px, 90%);
+      padding: 28px;
+      border-radius: 16px;
+      background: white;
+      text-align: center;
+      box-shadow: 0 5px 20px #0002;
+    }
+
+    .choices {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    button {
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #result {
+      min-height: 48px;
+      color: #334155;
+      font-size: 18px;
+    }
+
+    #score {
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <main class="game">
+    <h1>Rock Paper Scissors</h1>
+    <p>Choose your move:</p>
+
+    <div class="choices">
+      <button data-choice="rock">🪨 Rock</button>
+      <button data-choice="paper">📄 Paper</button>
+      <button data-choice="scissors">✂️ Scissors</button>
+    </div>
+
+    <p id="result" aria-live="polite">Your turn!</p>
+    <p id="score">You: 0 | Computer: 0</p>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-choice]");
+    const resultText = document.querySelector("#result");
+    const scoreText = document.querySelector("#score");
+
+    let playerScore = 0;
+    let computerScore = 0;
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const playerChoice = button.dataset.choice;
+        const choices = ["rock", "paper", "scissors"];
+        const computerChoice =
+          choices[Math.floor(Math.random() * choices.length)];
+
+        let result;
+
+        if (playerChoice === computerChoice) {
+          result = "It's a tie!";
+        } else if (
+          (playerChoice === "rock" && computerChoice === "scissors") ||
+          (playerChoice === "paper" && computerChoice === "rock") ||
+          (playerChoice === "scissors" && computerChoice === "paper")
+        ) {
+          result = "You win this round!";
+          playerScore++;
+        } else {
+          result = "Computer wins this round!";
+          computerScore++;
+        }
+
+        resultText.textContent =
+          `You chose ${playerChoice}. Computer chose ${computerChoice}. ${result}`;
+
+        scoreText.textContent =
+          `You: ${playerScore} | Computer: ${computerScore}`;
+      });
+    });
+  </script>
+</body>
+</html>
